@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Dog API — Породы собак</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+            background: #f9f9f9;
+            color: #333;
+        }
+        h1 { color: #2c3e50; }
+        .breeds-list {
+            columns: 3;
+            background: #fff;
+            padding: 15px 30px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        form {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 16px;
+            font-size: 16px;
+            background: #2c3e50;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover { background: #1a252f; }
+        .breed-block {
+            background: #fff;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .photos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .photos img {
+            width: 240px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <h1> Dog API</h1>
+
+    <h2>1. Список всех пород собак:</h2>
+    <ol class="breeds-list">
+        {% for breed in all_breeds %}
+            <li>{{ breed }}</li>
+        {% endfor %}
+    </ol>
+
+    <h2>2. Фотографии по породам</h2>
+    <form method="get">
+        <input type="text"
+               name="breeds"
+               value="{{ breeds_input }}"
+               placeholder="Введите породы через запятую: african, chow, dingo">
+        <button type="submit">Показать фото</button>
+    </form>
+
+    {% if gallery %}
+        {% for breed, urls in gallery.items %}
+            <div class="breed-block">
+                <h3>Порода: {{ breed }}</h3>
+                {% if urls %}
+                    <div class="photos">
+                        {% for url in urls %}
+                            <img src="{{ url }}" alt="{{ breed }}">
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>Изображения не найдены (проверьте название породы).</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
